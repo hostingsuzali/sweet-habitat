@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Habitat — Isolation · Rénovation · Aménagement</title>
+<meta name="description" content="Spécialiste de l'isolation thermique, de la rénovation et de l'aménagement intérieur en Suisse romande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header" class="transparent">
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <svg class="logo-icon" width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M18 4L4 16v16h9v-9h10v9h9V16L18 4z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M13 32V22h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">SWEET <span>HABITAT</span></span>
+        <span class="logo-tagline">Isolation · Rénovation · Aménagement</span>
+      </div>
+    </a>
+    <nav id="main-nav">
+      <a href="#" class="active" onclick="showPage('home'); setActive(this)">Accueil</a>
+      <a href="#services" onclick="scrollTo('services')">Prestations</a>
+      <a href="#projects" onclick="scrollTo('projects')">Réalisations</a>
+      <a href="#coverage" onclick="scrollTo('coverage')">Zone</a>
+      <a href="#" onclick="showPage('contact'); setActive(this)">Contact</a>
+    </nav>
+    <a class="btn btn-gold header-cta" href="#" onclick="showPage('contact')">DEVIS GRATUIT</a>
+    <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home'); closeMobile()">Accueil</a>
+  <a href="#" onclick="showPage('home'); closeMobile(); setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),100)">Prestations</a>
+  <a href="#" onclick="showPage('home'); closeMobile(); setTimeout(()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'}),100)">Réalisations</a>
+  <a href="#" onclick="showPage('home'); closeMobile(); setTimeout(()=>document.getElementById('coverage').scrollIntoView({behavior:'smooth'}),100)">Zone</a>
+  <a href="#" onclick="showPage('contact'); closeMobile()">Contact</a>
+  <a class="btn btn-gold" href="#" onclick="showPage('contact'); closeMobile()">DEVIS GRATUIT</a>
+</div>
+
+<!-- ===========================
+     HOME PAGE
+=========================== -->
+<div id="home-page" class="page active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-line"></span>
+        <span class="hero-eyebrow-text">Sweet Habitat · Suisse Romande</span>
+      </div>
+      <h1 class="hero-title">
+        Transformons et<br>
+        <em>valorisons</em> votre habitat
+      </h1>
+      <p class="hero-desc">Spécialiste de l'isolation thermique, de la rénovation et de l'aménagement intérieur. Un savoir-faire premium au service des particuliers, régies, architectes et entreprises générales.</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#" onclick="showPage('contact')">DEMANDER UN DEVIS GRATUIT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="btn btn-outline" href="#services" onclick="scrollTo('services')">DÉCOUVRIR NOS PRESTATIONS</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Années d'expérience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Chantiers livrés</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Cantons couverts</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Satisfaction client</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Équipe Sweet Habitat sur chantier" class="about-img">
+        <div class="about-badge">
+          <div class="about-badge-title">Depuis plus de 10 ans</div>
+          <div class="about-badge-sub">À vos côtés en Suisse romande</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">Qui sommes-nous</div>
+        <h2>Votre partenaire de confiance pour tous vos projets</h2>
+        <p>Sweet Habitat accompagne particuliers, architectes, régies et entreprises générales dans leurs projets de rénovation, d'isolation thermique et d'aménagement intérieur. Notre approche : un dialogue précis, des matériaux de qualité et une exécution irréprochable, pour transformer durablement votre habitat.</p>
+        <div class="checklist">
+          <div class="check-item">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Sous-traitant de référence pour entreprises générales
+          </div>
+          <div class="check-item">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Étude technique et devis personnalisé
+          </div>
+          <div class="check-item">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Suivi de chantier par un interlocuteur unique
+          </div>
+          <div class="check-item">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Garantie de finitions premium
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <div class="eyebrow">Nos prestations</div>
+      <h2>Un savoir-faire complet pour chaque étape de votre projet</h2>
+    </div>
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Isolation thermique" class="service-img">
+        </div>
+        <div class="service-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Isolation &amp; performance énergétique</h3>
+          <ul class="service-list">
+            <li>Isolation thermique par l'extérieur (ITE)</li>
+            <li>Isolation intérieure</li>
+            <li>Isolation des combles</li>
+            <li>Traitement des ponts thermiques</li>
+            <li>Crépi et finitions</li>
+            <li>Optimisation énergétique</li>
+          </ul>
+          <a class="service-cta" href="#" onclick="showPage('contact')">DEMANDER UN DEVIS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" alt="Rénovation extérieure" class="service-img">
+        </div>
+        <div class="service-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="0"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Rénovation extérieure</h3>
+          <ul class="service-list">
+            <li>Rénovation de façades</li>
+            <li>Enduits décoratifs</li>
+            <li>Traitement des fissures</li>
+            <li>Peinture extérieure</li>
+            <li>Travaux neufs et rénovation</li>
+          </ul>
+          <a class="service-cta" href="#" onclick="showPage('contact')">DEMANDER UN DEVIS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?w=700&q=80" alt="Aménagement intérieur" class="service-img">
+        </div>
+        <div class="service-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 9V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-2"/><path d="M14 12h8m0 0l-3-3m3 3l-3 3"/></svg>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Aménagement intérieur</h3>
+          <ul class="service-list">
+            <li>Cloisons et faux plafonds</li>
+            <li>Peinture intérieure</li>
+            <li>Revêtements muraux</li>
+            <li>Réagencement des espaces</li>
+            <li>Rénovation complète</li>
+          </ul>
+          <a class="service-cta" href="#" onclick="showPage('contact')">DEMANDER UN DEVIS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <div class="eyebrow">Réalisations</div>
+      <h2 style="float:left; max-width:480px;">Des projets pensés dans le détail</h2>
+      <p style="float:right; max-width:360px; font-size:0.95rem; color:var(--muted); line-height:1.7; padding-top:8px;">Façades rénovées, isolations thermiques, villas et appartements transformés — chaque chantier reflète notre exigence du travail bien fait.</p>
+      <div style="clear:both;"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card" style="height:300px;">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Villa rénovée" class="project-img" style="height:300px;">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <div class="project-cat">Rénovation complète</div>
+          <div class="project-name">Villa rénovée</div>
+        </div>
+      </div>
+      <div class="project-card" style="height:300px;">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Façade premium" class="project-img" style="height:300px;">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <div class="project-cat">Crépi &amp; finition</div>
+          <div class="project-name">Façade premium</div>
+        </div>
+      </div>
+      <div class="project-card project-card-tall" style="grid-row: 1 / 3; height: 100%;">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80" alt="Appartement contemporain" class="project-img" style="height:100%; min-height:604px;">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <div class="project-cat">Aménagement intérieur</div>
+          <div class="project-name">Appartement contemporain</div>
+        </div>
+      </div>
+      <div class="project-card" style="height:300px;">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80" alt="Isolation ITE" class="project-img" style="height:300px;">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <div class="project-cat">Isolation ITE</div>
+          <div class="project-name">Résidence Lausanne</div>
+        </div>
+      </div>
+      <div class="project-card" style="height:300px;">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Peinture extérieure" class="project-img" style="height:300px;">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <div class="project-cat">Rénovation façade</div>
+          <div class="project-name">Immeuble Genève</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="section-header">
+      <div class="eyebrow">Pourquoi nous choisir</div>
+      <h2>Une exigence qui se voit dans chaque détail</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-title">Travail sérieux et soigné</div>
+        <p class="why-desc">Une exécution rigoureuse à chaque étape, avec un standard de finition irréprochable.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-title">Respect des délais</div>
+        <p class="why-desc">Une planification précise et un suivi de chantier pour livrer dans les temps annoncés.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-title">Solutions durables</div>
+        <p class="why-desc">Des matériaux et techniques pensés pour durer et améliorer la performance de votre bien.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-title">Matériaux de qualité</div>
+        <p class="why-desc">Sélection rigoureuse de produits suisses et européens reconnus pour leur fiabilité.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-title">Accompagnement personnalisé</div>
+        <p class="why-desc">Un interlocuteur unique, à l'écoute, du premier rendez-vous à la livraison du chantier.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="why-title">Devis gratuit &amp; transparent</div>
+        <p class="why-desc">Une étude détaillée, sans engagement, avec un prix clair et sans mauvaise surprise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
+  <section id="coverage">
+    <div class="coverage-inner">
+      <div class="coverage-text">
+        <div class="eyebrow">Zone d'intervention</div>
+        <h2>Présents dans toute la Suisse romande</h2>
+        <p>Nous accompagnons vos projets de rénovation, d'isolation et d'amélioration énergétique sur l'ensemble de la Suisse romande, avec une attention particulière à la proximité et à la réactivité.</p>
+        <div class="coverage-chips">
+          <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Vaud</div>
+          <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Genève</div>
+          <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Fribourg</div>
+          <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Valais</div>
+          <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Neuchâtel</div>
+          <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Jura</div>
+        </div>
+      </div>
+      <div class="coverage-map">
+        <div class="map-blob-1"></div>
+        <div class="map-blob-2"></div>
+        <div class="map-dots">
+          <div class="map-dot" style="top:18%; left:52%;"><div class="map-dot-circle"></div><div class="map-dot-label">Jura</div></div>
+          <div class="map-dot" style="top:30%; left:60%;"><div class="map-dot-circle"></div><div class="map-dot-label">Neuchâtel</div></div>
+          <div class="map-dot" style="top:38%; left:66%;"><div class="map-dot-circle"></div><div class="map-dot-label">Fribourg</div></div>
+          <div class="map-dot" style="top:48%; left:44%;"><div class="map-dot-circle"></div><div class="map-dot-label">Vaud</div></div>
+          <div class="map-dot" style="top:65%; left:32%;"><div class="map-dot-circle"></div><div class="map-dot-label">Genève</div></div>
+          <div class="map-dot" style="top:65%; left:70%;"><div class="map-dot-circle"></div><div class="map-dot-label">Valais</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header">
+      <div class="eyebrow">Avis clients</div>
+      <h2>La confiance de nos clients,<br>notre meilleure référence</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="testi-quote-icon">"</div>
+        <p class="testi-text">"Travail soigné, équipe ponctuelle et finitions parfaites. Notre façade a totalement changé d'allure et la facture de chauffage a baissé sensiblement."</p>
+        <div class="testi-divider"></div>
+        <div class="testi-author">Marc D.</div>
+        <div class="testi-role">Propriétaire — Lausanne</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="testi-quote-icon">"</div>
+        <p class="testi-text">"Sweet Habitat a entièrement rénové notre appartement. Conseils pertinents, respect du planning et un rendu vraiment haut de gamme."</p>
+        <div class="testi-divider"></div>
+        <div class="testi-author">Sophie &amp; Julien R.</div>
+        <div class="testi-role">Particuliers — Morges</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="testi-quote-icon">"</div>
+        <p class="testi-text">"Un partenaire fiable sur nos chantiers. Sérieux, réactif et toujours soucieux de la qualité d'exécution. Nous recommandons sans réserve."</p>
+        <div class="testi-divider"></div>
+        <div class="testi-author">A. Berger</div>
+        <div class="testi-role">Régie immobilière — Genève</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="cta-final">
+    <div class="cta-final-inner">
+      <div class="eyebrow">Votre projet</div>
+      <h2>Parlons de votre <em style="color:var(--gold);font-style:italic;">projet</em></h2>
+      <p>Obtenez rapidement un devis gratuit et personnalisé. Notre équipe vous répond sous 24 h ouvrées.</p>
+      <div class="cta-final-btns">
+        <a class="btn btn-gold" href="#" onclick="showPage('contact')">DEMANDER UN DEVIS GRATUIT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="btn-phone" href="tel:0779906469">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          077 990 64 69
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="color:var(--gold)">
+              <path d="M18 4L4 16v16h9v-9h10v9h9V16L18 4z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+            <div class="logo-text">
+              <span class="logo-name">SWEET <span>HABITAT</span></span>
+              <span class="logo-tagline">Isolation · Rénovation · Aménagement</span>
+            </div>
+          </div>
+        </div>
+        <p class="footer-desc">Spécialiste de l'isolation thermique, de la rénovation et de l'aménagement intérieur en Suisse romande. Partenaire de confiance des particuliers, régies, architectes et entreprises générales.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Route de la Venoge 2</p>
+        <p>1302 Vufflens-la-Ville</p>
+        <a href="tel:0779906469">077 990 64 69</a>
+        <a href="mailto:contact@sweethabitat.ch">contact@sweethabitat.ch</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#" onclick="showPage('home')">Accueil</a>
+        <a href="#" onclick="showPage('home'); setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),100)">Prestations</a>
+        <a href="#" onclick="showPage('home'); setTimeout(()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'}),100)">Réalisations</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sweet Habitat — Tous droits réservés</p>
+      <p class="footer-tagline">Professionnalisme · Rigueur · Confiance</p>
+    </div>
+  </footer>
+
+</div><!-- /home-page -->
+
+<!-- ===========================
+     CONTACT PAGE
+=========================== -->
+<div id="contact-page" class="page">
+  <!-- Hero -->
+  <div class="contact-hero">
+    <div class="contact-hero-inner">
+      <div class="eyebrow" style="justify-content:center;">Votre projet</div>
+      <h1>Parlons de votre <em>projet</em></h1>
+      <p>Obtenez rapidement un devis gratuit et personnalisé. Notre équipe vous répond sous 24 h ouvrées.</p>
+      <div class="contact-hero-btns">
+        <a class="btn btn-gold" href="tel:0779906469">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px;height:16px;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          077 990 64 69
+        </a>
+        <a class="btn btn-outline" href="mailto:contact@sweethabitat.ch">contact@sweethabitat.ch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="contact-body">
+    <div class="contact-body-inner">
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h2>Demande de devis gratuit</h2>
+        <p class="form-note">Les champs marqués d'un * sont obligatoires.</p>
+        <div class="form-row">
+          <div class="form-field">
+            <label>NOM *</label>
+            <input type="text" placeholder="" autocomplete="family-name">
+          </div>
+          <div class="form-field">
+            <label>PRÉNOM *</label>
+            <input type="text" placeholder="" autocomplete="given-name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>TÉLÉPHONE *</label>
+            <input type="tel" placeholder="" autocomplete="tel">
+          </div>
+          <div class="form-field">
+            <label>EMAIL *</label>
+            <input type="email" placeholder="" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>TYPE DE PROJET *</label>
+          <select>
+            <option value="">Sélectionner...</option>
+            <option>Isolation thermique par l'extérieur (ITE)</option>
+            <option>Isolation intérieure</option>
+            <option>Rénovation de façade</option>
+            <option>Aménagement intérieur</option>
+            <option>Rénovation complète</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>VOTRE MESSAGE</label>
+          <textarea placeholder="Décrivez votre projet, surface, adresse, échéance..."></textarea>
+        </div>
+        <button class="btn btn-dark" onclick="handleSubmit(event)">ENVOYER MA DEMANDE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="contact-sidebar">
+        <div class="sidebar-info">
+          <h3>Coordonnées</h3>
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div>
+            <div>
+              <div class="info-label">Téléphone</div>
+              <div class="info-val">077 990 64 69</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-val">contact@sweethabitat.ch</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="info-label">Adresse</div>
+              <div class="info-val"><strong>Route de la Venoge 2</strong>1302 Vufflens-la-Ville</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div>
+              <div class="info-label">Responsable</div>
+              <div class="info-val"><strong>M. Hammouche Mounir</strong>Maître d'œuvre</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="info-label">Horaires</div>
+              <div class="info-val">Lun – Ven · 8 h – 18 h</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-advantages">
+          <h4>Vos avantages</h4>
+          <div class="adv-item"><div class="adv-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div> Devis gratuit et sans engagement</div>
+          <div class="adv-item"><div class="adv-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div> Réponse rapide sous 24 h ouvrées</div>
+          <div class="adv-item"><div class="adv-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div> Intervention dans toute la Suisse romande</div>
+          <div class="adv-item"><div class="adv-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div> Accompagnement personnalisé</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div style="max-width:var(--max);margin:48px auto 0;padding:0 48px;">
+      <iframe
+        class="contact-map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2746.123456789!2d6.538!3d46.627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c2e123456789a%3A0x123456789abcdef!2sRoute%20de%20la%20Venoge%202%2C%201302%20Vufflens-la-Ville%2C%20Suisse!5e0!3m2!1sfr!2sch!4v1234567890"
+        width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+        title="Localisation Sweet Habitat">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="color:var(--gold)">
+              <path d="M18 4L4 16v16h9v-9h10v9h9V16L18 4z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+            <div class="logo-text">
+              <span class="logo-name">SWEET <span>HABITAT</span></span>
+              <span class="logo-tagline">Isolation · Rénovation · Aménagement</span>
+            </div>
+          </div>
+        </div>
+        <p class="footer-desc">Spécialiste de l'isolation thermique, de la rénovation et de l'aménagement intérieur en Suisse romande. Partenaire de confiance des particuliers, régies, architectes et entreprises générales.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Route de la Venoge 2</p>
+        <p>1302 Vufflens-la-Ville</p>
+        <a href="tel:0779906469">077 990 64 69</a>
+        <a href="mailto:contact@sweethabitat.ch">contact@sweethabitat.ch</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#" onclick="showPage('home')">Accueil</a>
+        <a href="#" onclick="showPage('home'); setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),100)">Prestations</a>
+        <a href="#" onclick="showPage('home'); setTimeout(()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'}),100)">Réalisations</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sweet Habitat — Tous droits réservés</p>
+      <p class="footer-tagline">Professionnalisme · Rigueur · Confiance</p>
+    </div>
+  </footer>
+</div><!-- /contact-page -->
+
+<script src="js/main.js"></script>
+</body>
+</html>
